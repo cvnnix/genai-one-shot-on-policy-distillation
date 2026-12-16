@@ -438,6 +438,7 @@ README.md                  this document (read top to bottom)
 PRESENTATION.md            15-minute script with ▶ click cues, 5 colour-coded recording chunks and a pronunciation guide
 index.html, sim.js         the interactive site (GitHub Pages serves it from the repo root)
 present.html               15-slide deck with built-in animations and a synced script window (press N)
+slides.pdf                 the same 15 slides as a static PDF (Connie)
 code/
   opd_core.py              documented PyTorch implementation of the core OPD step and metrics
   make_figure.py           redraws the paper's Figs. 7-8 as assets/coverage_vs_accuracy.png
