@@ -10,6 +10,7 @@
 [![Paper](https://img.shields.io/badge/arXiv-2609.04172-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.04172)
 [![Authors' code](https://img.shields.io/badge/code-Thinking--Space%2FOne--Shot--OPD-24292f?style=flat-square&logo=github)](https://github.com/Thinking-Space/One-Shot-OPD)
 [![Live demo](https://img.shields.io/badge/demo-try%20it%20in%20your%20browser-2f5bff?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/)
+[![Slides](https://img.shields.io/badge/slides-present%20the%20talk-ff4f1f?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html)
 [![Course](https://img.shields.io/badge/Vanderbilt-DS%206340%20Gen%20AI-c9370d?style=flat-square)](#team)
 
 **[Problem](#1-problem-and-contribution)** ·
@@ -60,6 +61,27 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 </td>
 </tr>
 </table>
+
+### 🎬 Recording kit
+
+> [!TIP]
+> **Open these two links on the presenting laptop, then share only the slides window on Zoom.**
+>
+> | | Link | What it is |
+> |---|---|---|
+> | 1 | **[▶ Open the slides](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html)** | The 15-slide deck with every animation and the playground run built in. Press <kbd>F</kbd> for full screen. |
+> | 2 | **[📜 Open the script window](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html?notes)** | Your lines in large text, the next <kbd>→</kbd> highlighted in orange, how to say each term, and a timer. Keep it on your own screen. |
+> | 3 | [📄 Script as a document](PRESENTATION.md) | The same script with the five colour-coded recording chunks and a pronunciation guide. |
+>
+> **Keys:** <kbd>→</kbd> or space = next · <kbd>←</kbd> = back · <kbd>N</kbd> = open the script window from the slides · <kbd>F</kbd> = full screen. When both windows are open in the same browser, pressing <kbd>→</kbd> in either one moves both.
+
+**How to record**
+
+1. Open the slides, press <kbd>N</kbd>, and drag the script window to your second screen or to the side.
+2. In Zoom, turn both cameras on and share **only the slides window**. Press <kbd>F</kbd> on it.
+3. The other presenter opens the [script window](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html?notes) on their own laptop to read along, and presses <kbd>→</kbd> when the shared slides move.
+4. Record one chunk at a time (🟦 slides 1–3 · 🟩 4–6 · 🟪 7–9 · 🟨 10–12 · 🟥 13–15): **Record**, wait 2 seconds, read, press <kbd>→</kbd> at each orange cue, wait 2 seconds, **Stop**. If someone stumbles, press <kbd>←</kbd> back to the start of that chunk and redo only that chunk.
+5. Put the five clips in order in iMovie, trim the silent starts and ends, check the total is under 15:00, and put the video link in the 🎬 Video box above.
 
 ### 🖥️ Tour of the site
 
