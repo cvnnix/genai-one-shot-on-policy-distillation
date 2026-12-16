@@ -633,21 +633,22 @@ $("ansbtn").onclick = () => {
       o: ["Spread out to cover every answer the teacher might give", "Copy the teacher’s full distribution exactly", "Ignore the teacher where the student is confident", "Concentrate on what the teacher considers likely (mode-seeking)"], a: 3,
       w: "Reverse KL heavily penalizes the student for putting probability where the teacher puts almost none, so it focuses on the teacher’s main modes instead of covering everything." },
   ];
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   let done = 0, right = 0;
   const score = () => $("qscore").textContent = done < QS.length ? `${done} / ${QS.length} answered · ${right} correct` : `${right} / ${QS.length} correct`;
   function build() {
     done = right = 0; $("quiz").textContent = ""; score();
     QS.forEach((Q, qi) => {
       const t = document.createElement("div"); t.className = "tile qz";
-      t.innerHTML = `<span class="label">Q${qi + 1} · ${Q.k}</span><h3 style="font-size:19px;line-height:26px">${Q.q}</h3><div class="opts" role="group" aria-label="Answers"></div><p class="why" aria-live="polite"></p>`;
+      t.innerHTML = `<span class="label">Q${qi + 1} · ${esc(Q.k)}</span><h3 style="font-size:19px;line-height:26px">${esc(Q.q)}</h3><div class="opts" role="group" aria-label="Answers"></div><p class="why" aria-live="polite"></p>`;
       const opts = t.querySelector(".opts"), why = t.querySelector(".why");
       Q.o.forEach((txt, oi) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = `<span class="m">${"ABCD"[oi]}</span>${txt}`;
+        const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = `<span class="m">${"ABCD"[oi]}</span>${esc(txt)}`;
         b.onclick = () => {
           const ok = oi === Q.a; done++; if (ok) right++;
           [...opts.children].forEach((x, xi) => { x.disabled = true; if (xi === Q.a) { x.classList.add("right"); x.querySelector(".m").textContent = "✓"; } });
           if (!ok) { b.classList.add("wrong"); b.querySelector(".m").textContent = "✗"; }
-          why.innerHTML = `<b>${ok ? "Right." : "Not quite."}</b> ${Q.w}`; why.classList.add("on"); score();
+          why.innerHTML = `<b>${ok ? "Right." : "Not quite."}</b> ${esc(Q.w)}`; why.classList.add("on"); score();
         };
         opts.append(b);
       });
