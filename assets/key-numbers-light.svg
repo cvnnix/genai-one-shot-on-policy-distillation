@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img" aria-label="Key numbers: 72 percent of full-data gain, 71.5 percent state coverage, 16 diverse queries match full data, more than twice the gain of RLVR">
-<rect width="1280" height="200" rx="18" fill="#f7f4ec" stroke="#c9bfa6"/>
-<text x="40.0" y="96" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#c2410c">72%</text>
-<text x="40.0" y="132" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1b1a17">of full-data OPD’s gain</text>
-<text x="40.0" y="158" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#5f5a4f">from one math query (step 1000)</text>
-<line x1="320.0" y1="36" x2="320.0" y2="164" stroke="#c9bfa6"/>
-<text x="360.0" y="96" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#0f766e">71.5%</text>
-<text x="360.0" y="132" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1b1a17">state coverage</text>
-<text x="360.0" y="158" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#5f5a4f">reached by 1 query’s rollouts</text>
-<line x1="640.0" y1="36" x2="640.0" y2="164" stroke="#c9bfa6"/>
-<text x="680.0" y="96" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#c2410c">16</text>
-<text x="680.0" y="132" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1b1a17">diverse queries</text>
-<text x="680.0" y="158" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#5f5a4f">match all 17,000</text>
-<line x1="960.0" y1="36" x2="960.0" y2="164" stroke="#c9bfa6"/>
-<text x="1000.0" y="96" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#0f766e">&gt;2×</text>
-<text x="1000.0" y="132" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#1b1a17">one-shot RLVR’s gain</text>
-<text x="1000.0" y="158" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#5f5a4f">OPD vs RLVR on the same query</text>
+<rect x="6" y="6" width="1274" height="194" rx="20" fill="#141416"/>
+<rect x="1" y="1" width="1272" height="192" rx="20" fill="#ffffff" stroke="#141416" stroke-width="2"/>
+<text x="40.0" y="96" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2" fill="#c9370d">72%</text>
+<text x="40.0" y="132" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#141416">of full-data OPD’s gain</text>
+<text x="40.0" y="158" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5f5f68">from one math query (step 1000)</text>
+<line x1="318.0" y1="36" x2="318.0" y2="164" stroke="#e2e2de"/>
+<text x="358.0" y="96" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2" fill="#141416">71.5%</text>
+<text x="358.0" y="132" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#141416">state coverage</text>
+<text x="358.0" y="158" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5f5f68">reached by 1 query’s rollouts</text>
+<line x1="636.0" y1="36" x2="636.0" y2="164" stroke="#e2e2de"/>
+<text x="676.0" y="96" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2" fill="#141416">16</text>
+<text x="676.0" y="132" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#141416">diverse queries</text>
+<text x="676.0" y="158" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5f5f68">match all 17,000</text>
+<line x1="954.0" y1="36" x2="954.0" y2="164" stroke="#e2e2de"/>
+<text x="994.0" y="96" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2" fill="#141416">&gt;2×</text>
+<text x="994.0" y="132" font-family="&quot;Space Grotesk&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#141416">one-shot RLVR’s gain</text>
+<text x="994.0" y="158" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5f5f68">OPD vs RLVR on the same query</text>
 </svg>
