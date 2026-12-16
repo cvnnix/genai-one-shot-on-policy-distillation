@@ -63,8 +63,13 @@ p{margin:0}
 .label{font:500 12px/16px var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
 .data{font:500 15px/20px var(--mono);font-variant-numeric:tabular-nums}
 code{font:400 14px/22px var(--mono);background:var(--sunken);padding:1px 6px;border-radius:6px}
-section.wrap{padding-top:96px;padding-bottom:0}
-#turn{padding-bottom:32px}
+section.wrap{padding-top:56px;padding-bottom:0}
+.view{display:none}.view.active{display:block;animation:viewin .26s ease}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}}
+.nextbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:40px}
+.nextbar .label{align-self:center}
+.dock a.brand.on{background:var(--accent);color:var(--on-accent)}
+#turn{padding-bottom:0}
 .sec-head{display:grid;gap:12px;margin-bottom:48px}
 :focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -80,16 +85,15 @@ section.wrap{padding-top:96px;padding-bottom:0}
 .dock a:hover{color:var(--dock-ink)}
 .dock a.brand{color:var(--dock-ink);font-weight:700;padding-right:12px}
 .dock a.on{background:var(--accent);color:var(--on-accent)}
-@media(max-width:560px){.dock a.hide-s{display:none}}
+@media(max-width:560px){.dock a.hide-s{display:none}.dock a{padding:10px 12px;font-size:14px}}
 </style>
 <div class="dock"><nav aria-label="Sections">
-  <a class="brand" href="#top">One-shot OPD</a>
-  <a href="#idea" class="hide-s">Idea</a>
-  <a href="#watch" class="hide-s">Watch</a>
-  <a href="#play">Playground</a>
-  <a href="#check" class="hide-s">Check yourself</a>
-  <a href="#turn">Your turn</a>
-  <a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation">Repo</a>
+  <a class="brand" href="#intro" data-tab="intro">One-shot OPD</a>
+  <a href="#idea" data-tab="idea">Idea</a>
+  <a href="#watch" data-tab="watch">Walkthrough</a>
+  <a href="#play" data-tab="play">Playground</a>
+  <a href="#discuss" data-tab="discuss">Discuss</a>
+  <a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation" class="hide-s">Repo</a>
 </nav></div>
 
 <style>
@@ -121,7 +125,7 @@ section.wrap{padding-top:96px;padding-bottom:0}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"intro intro" "stat1 stat2" "stat3 stat4" "slogan slogan"}}
 @media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stat1" "stat2" "stat3" "stat4" "slogan"}.intro{padding:24px}}
 </style>
-<header id="top" class="wrap hero">
+<header id="top" class="wrap hero view" data-view="intro">
   <div class="bento">
     <div class="tile intro">
       <div style="display:grid;gap:16px">
@@ -130,7 +134,7 @@ section.wrap{padding-top:96px;padding-bottom:0}
         <p class="lead">A student model writes its own answers; a teacher scores every token. Train on a single prompt and the student gets most of the way to training on 17,000. Guess how far, then run it.</p>
       </div>
       <div class="row">
-        <a class="btn primary" href="#play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Open the playground</a>
+        <a class="btn primary" href="#watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Start the walkthrough</a>
         <a class="btn" href="https://arxiv.org/abs/2609.04172"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v7H3V3h7"/></svg>Read the paper</a>
       </div>
       <span class="status"><span class="dot" aria-hidden="true"></span>Fu, He, Zuo, Huang et al. · arXiv:2609.04172 · Sept 2026</span>
@@ -158,7 +162,7 @@ section.wrap{padding-top:96px;padding-bottom:0}
 .compare .tile.us{border:2px solid var(--ink);box-shadow:var(--shadow-hard-sm)}
 @media(max-width:820px){.steps,.compare{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="idea" class="wrap">
+<section id="idea" class="wrap view" data-view="idea">
   <div class="sec-head">
     <span class="kicker">// how opd learns</span>
     <h2>One prompt is tens of thousands of lessons.</h2>
@@ -254,7 +258,7 @@ td:first-child{font-family:var(--sans)}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:14px}
 @media(max-width:520px){.flow{padding:20px}.dots{margin-left:0}}
 </style>
-<section id="watch" class="wrap">
+<section id="watch" class="wrap view" data-view="watch">
   <div class="sec-head">
     <span class="kicker">// watch one step</span>
     <h2>One prompt, one training step, in five scenes.</h2>
@@ -278,7 +282,7 @@ td:first-child{font-family:var(--sans)}
   </div>
 </section>
 
-<section id="play" class="wrap">
+<section id="play" class="wrap view" data-view="play">
   <div class="sec-head">
     <span class="kicker">// the playground</span>
     <h2>Guess first, then run it.</h2>
@@ -345,7 +349,7 @@ details[open] summary .open{color:var(--muted)}
 details .ans{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:24px;color:var(--ink-2);display:grid;gap:8px}
 @media(max-width:760px){.notice{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="notice" class="wrap">
+<section id="notice" class="wrap view" data-view="play">
   <div class="sec-head">
     <span class="kicker">// what to notice</span>
     <h2>Four things the charts are telling you.</h2>
@@ -359,6 +363,31 @@ details .ans{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);f
       <div class="ans"><p>No. In the distance chart every line bends flatter at a similar pace. More prompts reach more states, but each update still closes a shrinking share of the gap.</p><p>That is “algorithm-starved”: in the paper every run removes 78–84% of its step-30 distance by step 300, whatever the data size.</p></div></details>
     <details class="tile"><summary><span class="label">Q4 · on-policy</span><h3>Why do fixed answers do worst?</h3><span class="open">Show answer</span></summary>
       <div class="ans"><p>Fixed answers are a fixed set of states. The student changes, but it never trains on the new places it would go, so coverage stays flat.</p><p><b>Limit of this toy:</b> the models are lookup tables, not transformers, so learning one state does not spread to similar states.</p></div></details>
+  </div>
+</section>
+
+<style>
+.turn{background:var(--dock);color:var(--dock-ink);border-radius:20px;padding:48px 32px;display:grid;gap:20px;border:2px solid var(--ink)}
+.turn .kicker{color:var(--accent)}
+.turn h2{max-width:820px}
+.turn p{color:var(--dock-muted);max-width:680px;font-size:18px;line-height:28px}
+.turn .btn{justify-self:start;border-color:var(--dock-ink);box-shadow:4px 4px 0 0 var(--accent)}
+.turn .btn:hover{box-shadow:6px 6px 0 0 var(--accent)}
+.turn .ans{display:none;gap:12px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:20px;max-width:820px}
+.turn .ans.on{display:grid}
+.turn .ans p{color:var(--dock-ink);font-size:16px;line-height:26px}
+@media(max-width:520px){.turn{padding:32px 20px}}
+</style>
+<section id="turn" class="wrap view" data-view="discuss">
+  <div class="turn">
+    <span class="kicker">// your turn</span>
+    <h2>Sample 64 answers once and reuse them forever. Better, the same, or worse than fresh answers?</h2>
+    <p>Think about what OPD actually learns from. Then try “1 prompt, fixed answers” in the <a href="#play" style="color:var(--accent)">Playground tab</a>.</p>
+    <button type="button" class="btn" id="ansbtn" aria-expanded="false" aria-controls="turnans">Reveal the answer</button>
+    <div class="ans" id="turnans">
+      <p><b>It depends on how many distinct answers, and it stalls either way.</b> With 1 distinct answer it is clearly worse: 60.6% vs 66.9% for normal one-shot OPD. With all 64 distinct answers it gets close (66.6%), but it improves for about 200 steps and then stops, while fresh answers keep going.</p>
+      <p>Why: OPD learns from <b>states</b>. Fixed answers are a fixed set of states; fresh answers keep reaching new ones, and they are the states the student actually visits at test time.</p>
+    </div>
   </div>
 </section>
 
@@ -378,7 +407,7 @@ details .ans{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);f
 .qscore{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
 @media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="check" class="wrap">
+<section id="check" class="wrap view" data-view="discuss">
   <div class="sec-head">
     <span class="kicker">// check yourself</span>
     <h2>Where you saw this in class.</h2>
@@ -388,36 +417,13 @@ details .ans{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);f
   <div class="qscore"><span class="data" id="qscore" aria-live="polite">0 / 5 answered</span><button type="button" class="btn sm" id="qreset">Start over</button></div>
 </section>
 
-<style>
-.turn{background:var(--dock);color:var(--dock-ink);border-radius:20px;padding:48px 32px;display:grid;gap:20px;border:2px solid var(--ink)}
-.turn .kicker{color:var(--accent)}
-.turn h2{max-width:820px}
-.turn p{color:var(--dock-muted);max-width:680px;font-size:18px;line-height:28px}
-.turn .btn{justify-self:start;border-color:var(--dock-ink);box-shadow:4px 4px 0 0 var(--accent)}
-.turn .btn:hover{box-shadow:6px 6px 0 0 var(--accent)}
-.turn .ans{display:none;gap:12px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:20px;max-width:820px}
-.turn .ans.on{display:grid}
-.turn .ans p{color:var(--dock-ink);font-size:16px;line-height:26px}
-@media(max-width:520px){.turn{padding:32px 20px}}
-</style>
-<section id="turn" class="wrap">
-  <div class="turn">
-    <span class="kicker">// your turn</span>
-    <h2>Sample 64 answers once and reuse them forever. Better, the same, or worse than fresh answers?</h2>
-    <p>Think about what OPD actually learns from. Then try “1 prompt, fixed answers” in the playground above.</p>
-    <button type="button" class="btn" id="ansbtn" aria-expanded="false" aria-controls="turnans">Reveal the answer</button>
-    <div class="ans" id="turnans">
-      <p><b>It depends on how many distinct answers, and it stalls either way.</b> With 1 distinct answer it is clearly worse: 60.6% vs 66.9% for normal one-shot OPD. With all 64 distinct answers it gets close (66.6%), but it improves for about 200 steps and then stops, while fresh answers keep going.</p>
-      <p>Why: OPD learns from <b>states</b>. Fixed answers are a fixed set of states; fresh answers keep reaching new ones, and they are the states the student actually visits at test time.</p>
-    </div>
-  </div>
-</section>
 
 <style>
 footer{padding:48px 0 64px;color:var(--muted)}
 footer .grid{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line-strong);padding-top:24px}
 footer a{font-weight:500}
 </style>
+<div class="wrap"><nav class="nextbar" id="nextbar" aria-label="Page navigation"></nav></div>
 <footer class="wrap">
   <div class="grid">
     <span class="status">Connie Kang &amp; Steven (I-Min) Chen · DS 6340 · Vanderbilt · Fall 2026</span>
@@ -658,12 +664,28 @@ $("ansbtn").onclick = () => {
   $("qreset").onclick = build; build();
 }
 
-// active section in the dock
-const links = [...document.querySelectorAll('.dock a[href^="#"]:not(.brand)')];
-const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) links.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
-}), { rootMargin: "-45% 0px -50% 0px" });
-["idea", "watch", "play", "check", "turn"].forEach((id) => io.observe($(id)));
+// tabs: one view at a time, chosen by the URL hash (so each tab has its own link)
+const TABS = [["intro", "Intro"], ["idea", "Idea"], ["watch", "Walkthrough"], ["play", "Playground"], ["discuss", "Discuss"]];
+const tabOf = { top: "intro", notice: "play", turn: "discuss", check: "discuss" };
+function route() {
+  const h = location.hash.slice(1) || "intro";
+  const t = TABS.some(([id]) => id === h) ? h : (tabOf[h] || "intro");
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.dataset.view === t));
+  document.querySelectorAll(".dock a[data-tab]").forEach((a) => { const on = a.dataset.tab === t; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  const i = TABS.findIndex(([id]) => id === t), prev = TABS[i - 1], next = TABS[i + 1], nb = $("nextbar");
+  nb.innerHTML = (prev ? `<a class="btn" href="#${prev[0]}">← ${prev[1]}</a>` : "<span></span>") + `<span class="label">${i + 1} / ${TABS.length}</span>` + (next ? `<a class="btn primary" href="#${next[0]}">Next: ${next[1]} →</a>` : `<a class="btn" href="#intro">Back to start</a>`);
+  const target = h !== t && document.getElementById(h);
+  target ? target.scrollIntoView() : window.scrollTo(0, 0);
+  document.title = (i ? TABS[i][1] + " · " : "") + "One-Shot OPD";
+  if (t === "play") Object.values(charts).forEach((c) => c.resize());
+}
+addEventListener("hashchange", route); route();
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const i = TABS.findIndex(([id]) => document.querySelector(`.view.active[data-view="${id}"]`));
+  if (e.key === "]" && TABS[i + 1]) location.hash = TABS[i + 1][0];
+  if (e.key === "[" && TABS[i - 1]) location.hash = TABS[i - 1][0];
+});
 
 // count up the hero numbers once (skipped under reduced motion)
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
