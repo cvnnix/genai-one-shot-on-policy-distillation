@@ -32,8 +32,8 @@ kbd{font:500 .85em var(--mono);border:1.5px solid currentColor;border-bottom-wid
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- stage ---------- */
-#viewport{position:fixed;inset:0;display:grid;place-items:center}
-#deck{position:relative;width:1280px;height:720px;transform-origin:center;background:var(--surface);
+#viewport{position:fixed;inset:0;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--surface);
   background-image:radial-gradient(var(--line) 1.4px,transparent 1.4px);background-size:28px 28px;overflow:hidden}
 .slide{position:absolute;inset:0;padding:56px 72px 64px;display:none;flex-direction:column;gap:24px}
 .slide.on{display:flex}
@@ -350,7 +350,7 @@ let cur = 0, step = 0;
 const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("opd-deck") : null;
 
 // ---------- scaling ----------
-function fit() { const d = document.getElementById("deck"); const k = Math.min(innerWidth / 1280, innerHeight / 720); d.style.transform = `scale(${k})`; }
+function fit() { const d = document.getElementById("deck"); const k = Math.min(innerWidth / 1280, innerHeight / 720); d.style.transform = `translate(-50%, -50%) scale(${k})`; }
 addEventListener("resize", fit); fit();
 
 // ---------- walkthrough drawing (same scenes as the site) ----------
