@@ -399,8 +399,9 @@ assets/                    banner and figures for this README (light and dark ve
 | Member | Contributions |
 |---|---|
 | Connie Kang | First full draft of the README and the 15-slide script; the interactive demo (`index.html`, `sim.js`); `opd_core.py`; `make_figure.py` and the results figure |
-| Steven (I-Min) Chen | Paper analysis and fact-check of every number against the PDF; course connections (2.1); OPD-as-RL mapping (2.6); distillation background; critique points 8–9; demo seed check across worlds; revised audience-question answer; README design and figures |
+| Steven (I-Min) Chen | Paper analysis and fact-check of every number against the PDF; course connections (2.1); OPD-as-RL mapping (2.6); distillation background; critique points 8–9; demo seed check across worlds; revised audience-question answer; README design and figures; demo site redesign (tabs, walkthrough animation, step scrubber, course-link quiz) |
 
 <div align="center">
-<sub>Repository: <a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation">cvnnix/genai-one-shot-on-policy-distillation</a></sub>
+<sub>Repository: <a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation">cvnnix/genai-one-shot-on-policy-distillation</a></sub><br>
+<sub>© 2026 Connie Kang &amp; I-Min (Steven) Chen · DS 6340 course project, Vanderbilt University. The paper, its figures and its results belong to their authors (Fu, He, Zuo, Huang et al., 2026).</sub>
 </div>

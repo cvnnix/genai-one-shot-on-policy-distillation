@@ -5,25 +5,27 @@ The talk runs 15:00 over 15 slides: Connie speaks for 7:45 and Steven for 7:15. 
 
 ## Timing
 
-| # | Slide | Speaker | Time |
-| --- | --- | --- | --- |
-| 1 | One training example is enough | Connie | 0:00–0:45 |
-| 2 | Three ways to train a model after pretraining | Connie | 0:45–2:00 |
-| 3 | The question: how much data does OPD need? | Connie | 2:00–3:00 |
-| 4 | Key idea: OPD learns from states | Steven | 3:00–4:00 |
-| 5 | The OPD training loop | Steven | 4:00–4:45 |
-| 6 | The equations | Steven | 4:45–5:45 |
-| 7 | Pseudocode for one-shot OPD | Connie | 5:45–6:30 |
-| 8 | One query recovers most of the gain | Connie | 6:30–7:45 |
-| 9 | Variety of states matters | Connie | 7:45–8:45 |
-| 10 | Data-overfed, algorithm-starved | Steven | 8:45–9:45 |
-| 11 | Try it: the demo (switch to the live page) | Steven | 9:45–11:45 |
-| 12 | What holds up, and what is still open | Steven | 11:45–13:00 |
-| 13 | Question for you | Connie | 13:00–13:45 |
-| 14 | It helps at first, then stalls | Connie | 13:45–14:30 |
-| 15 | Takeaways | Both | 14:30–15:00 |
+| # | Slide | Speaker | Time | Show on screen |
+| --- | --- | --- | --- | --- |
+| 1 | One training example is enough | Connie | 0:00–0:45 | Intro |
+| 2 | Three ways to train a model after pretraining | Connie | 0:45–2:00 | Slide (or Idea tab: the three cards at the bottom) |
+| 3 | The question: how much data does OPD need? | Connie | 2:00–3:00 | Intro (the four numbers) |
+| 4 | Key idea: OPD learns from states | Steven | 3:00–4:00 | Idea |
+| 5 | The OPD training loop | Steven | 4:00–4:45 | Walkthrough, scenes 1–3 |
+| 6 | The equations | Steven | 4:45–5:45 | Walkthrough, scene 4 |
+| 7 | Pseudocode for one-shot OPD | Connie | 5:45–6:30 | Slide |
+| 8 | One query recovers most of the gain | Connie | 6:30–7:45 | Slide |
+| 9 | Variety of states matters | Connie | 7:45–8:45 | Slide |
+| 10 | Data-overfed, algorithm-starved | Steven | 8:45–9:45 | Walkthrough, scene 5 |
+| 11 | Try it: the demo (switch to the live page) | Steven | 9:45–11:45 | Playground: guess → Run → 6-prompt lines → scrubber → new seed |
+| 12 | What holds up, and what is still open | Steven | 11:45–13:00 | Slide |
+| 13 | Question for you | Connie | 13:00–13:45 | Discuss: “Your turn” (don’t reveal yet) |
+| 14 | It helps at first, then stalls | Connie | 13:45–14:30 | Discuss: press “Reveal the answer” |
+| 15 | Takeaways | Both | 14:30–15:00 | Slide, then Intro to close |
 
 Before recording: open the demo page in a second tab, and check the GitHub link on slides 1, 11 and 15.
+
+The demo page has five tabs: Intro, Idea, Walkthrough, Playground and Discuss. Each tab has its own link (for example `…/#watch`), so you can jump straight to it. While on the page, press `]` for the next tab and `[` for the previous one. In the Walkthrough, use the arrow buttons to step through the five scenes at your own pace instead of Play. The "Check yourself" quiz on the Discuss tab is for viewers after the talk; skip it in the 15 minutes.
 
 ## 1. Problem and contribution
 

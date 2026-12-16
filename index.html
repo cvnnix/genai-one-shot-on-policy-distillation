@@ -233,7 +233,7 @@ td:first-child{font-family:var(--sans)}
 .flow-cap{display:grid;gap:8px;min-height:132px}
 .flow-cap p{max-width:720px}
 .stage-wrap{overflow-x:auto;border-radius:14px;background:var(--sunken)}
-.stage{display:block;width:100%;min-width:560px;height:auto}
+.stage{display:block;width:100%;height:auto}
 .stage text{font-family:var(--mono);fill:var(--ink)}
 .stage .tk rect{fill:var(--raised);stroke:var(--ink);stroke-width:2}
 .stage .fade{opacity:0;transition:opacity .26s ease,transform .26s var(--spring)}
@@ -256,7 +256,7 @@ td:first-child{font-family:var(--sans)}
 .dots button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border-control)}
 .dots button[aria-current=step] span{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:14px}
-@media(max-width:520px){.flow{padding:20px}.dots{margin-left:0}}
+@media(max-width:520px){.flow{padding:16px}.flow-cap{min-height:200px}.dots{margin-left:0}}
 </style>
 <section id="watch" class="wrap view" data-view="watch">
   <div class="sec-head">
@@ -426,8 +426,9 @@ footer a{font-weight:500}
 <div class="wrap"><nav class="nextbar" id="nextbar" aria-label="Page navigation"></nav></div>
 <footer class="wrap">
   <div class="grid">
-    <span class="status">Connie Kang &amp; Steven (I-Min) Chen · DS 6340 · Vanderbilt · Fall 2026</span>
+    <span class="status">© 2026 Connie Kang &amp; I-Min (Steven) Chen · DS 6340 course project · Vanderbilt University</span>
     <span class="small"><a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation">Repository</a> · <a href="https://arxiv.org/abs/2609.04172">Paper</a> · <a href="https://github.com/Thinking-Space/One-Shot-OPD">Authors’ code</a></span>
+    <p class="small" style="flex-basis:100%;color:var(--muted)">The paper, its figures and its results belong to their authors (Fu, He, Zuo, Huang et al., 2026). This page explains them for a class; the toy simulation is ours and does not reproduce the paper’s experiments.</p>
   </div>
 </footer>
 
@@ -566,8 +567,9 @@ $("ansbtn").onclick = () => {
   const arcs = g("arcs");
   for (let j = 0; j < 6; j++) { const h = 30 + (6 - j) * 16; el("path", { class: "arc", d: `M${tc(6)} 166 C ${tc(6)} ${166 - h}, ${tc(j)} ${166 - h}, ${tc(j)} 166` }, arcs); }
   el("text", { x: 130, y: 40, class: "note" }, arcs, "causal mask: “4” attends only to the prompt and the tokens before it");
-  const chips = TOK.map((_, i) => { const c = g("chip"); el("rect", { x: tx(i) + 3, y: 236, width: 70, height: 30, rx: 8 }, c); el("text", { x: tc(i), y: 256, "text-anchor": "middle" }, c, "s" + "₁₂₃₄₅₆₇"[i]); return c; });
-  const chipNote = g("cn"); el("text", { x: 130, y: 300, class: "note" }, chipNote, "s_i = (prompt, tokens so far) · 7 tokens → 7 states · 64 answers → thousands");
+  const chips = TOK.map((_, i) => { const c = g("chip"); el("rect", { x: tx(i) + 3, y: 236, width: 70, height: 30, rx: 8 }, c); const t = el("text", { x: tc(i), y: 256, "text-anchor": "middle" }, c, "s"); el("tspan", { dy: 4, "font-size": 11 }, t, String(i + 1)); return c; });
+  const chipNote = g("cn"); el("text", { x: 130, y: 294, class: "note" }, chipNote, "s_i = (prompt, tokens so far)");
+  el("text", { x: 130, y: 314, class: "note" }, chipNote, "7 tokens → 7 states · 64 answers a step → thousands");
   const bars = g("bars");
   el("line", { x1: 124, x2: 716, y1: 100, y2: 100, stroke: "var(--line-strong)", "stroke-width": 1.5 }, bars);
   A.forEach((a, i) => { const h = Math.abs(a) * (a > 0 ? 120 : 58); el("rect", { class: "bar " + (a > 0 ? "pos" : "neg"), x: tc(i) - 14, y: a > 0 ? 100 - h : 100, width: 28, height: h, rx: 4 }, bars);
