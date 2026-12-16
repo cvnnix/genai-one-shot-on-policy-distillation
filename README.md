@@ -3,7 +3,7 @@
 A walkthrough of **"Rethinking On-Policy Distillation of Large Language Models II: One Training Example"**
 (Fu, He, Zuo, Huang et al., Tsinghua University and others, arXiv:2609.04172, September 2026).
 
-**Team:** Connie Kang and [Partner name]
+**Team:** Connie Kang and Steven Chen
 **Video:** [link to recording]
 **Interactive demo:** `https://<your-username>.github.io/<repo-name>/` (source in [`docs/`](docs/))
 
