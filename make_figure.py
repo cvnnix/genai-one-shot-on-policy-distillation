@@ -29,4 +29,4 @@ fig.suptitle("A few diverse queries reach almost all states and match full-data 
 fig.text(0.01, 0.01, "Data: Fu, He, Zuo et al. (2026), Fig. 7-8. Math, R1-Distill-1.5B student, step 300.",
          color=muted, fontsize=8)
 fig.tight_layout(rect=(0, 0.04, 1, 0.94))
-fig.savefig("../figures/coverage_vs_accuracy.png", dpi=150)
+fig.savefig("coverage_vs_accuracy.png", dpi=150)

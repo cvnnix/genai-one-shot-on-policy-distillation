@@ -3,9 +3,9 @@
 A walkthrough of **"Rethinking On-Policy Distillation of Large Language Models II: One Training Example"**
 (Fu, He, Zuo, Huang et al., Tsinghua University and others, arXiv:2609.04172, September 2026).
 
-**Team:** Connie Kang and Steven Chen
+**Team:** Connie Kang and [Partner name]
 **Video:** [link to recording]
-**Interactive demo:** `https://<your-username>.github.io/<repo-name>/` (source in [`docs/`](docs/))
+**Interactive demo:** https://cvnnix.github.io/genai-one-shot-on-policy-distillation/ (source: [`index.html`](index.html) and [`sim.js`](sim.js))
 
 Read this page from top to bottom. It follows the order of the talk.
 
@@ -125,7 +125,7 @@ for t = 1 .. N:
 
 ### 2.6 Runnable code
 
-[`code/opd_core.py`](code/opd_core.py) implements all of the above in PyTorch with a tiny transformer, so it runs on a laptop CPU:
+[`opd_core.py`](opd_core.py) implements all of the above in PyTorch with a tiny transformer, so it runs on a laptop CPU:
 `sample_rollouts`, `opd_loss` (both Eq. 2 and Eq. 3), `distance`, `absorption_rate`, and `state_coverage`.
 `main()` runs one-shot OPD on a single prompt. Sample output:
 
@@ -158,9 +158,9 @@ Evaluation uses MATH-500, AMC 2023 and AIME 2025 (math), LiveCodeBench v6 (code)
 | Content-light prompts work | An empty prompt ending in `<think>` and off-topic WildChat prompts get close to real math queries |
 | OPD beats one-shot RLVR | Same query, 1000 steps: OPD's validation gain is more than 2× RLVR's |
 
-![coverage vs accuracy](figures/coverage_vs_accuracy.png)
+![coverage vs accuracy](coverage_vs_accuracy.png)
 
-*Figure: redrawn from the paper's Figures 7–8 with [`code/make_figure.py`](code/make_figure.py).*
+*Figure: redrawn from the paper's Figures 7–8 with [`make_figure.py`](make_figure.py).*
 
 ---
 
@@ -196,9 +196,9 @@ It was posted September 3, 2026, so it is current as of this project (December 2
 
 ## 5. Interactive demo
 
-**Link:** `https://<your-username>.github.io/<repo-name>/`
-(To host: GitHub repo → Settings → Pages → Source: *Deploy from a branch*, Branch: `main`, Folder: `/docs`.)
-**Run locally:** open `docs/index.html` in a browser (needs internet for Chart.js), or run `python -m http.server` in `docs/` and go to `http://localhost:8000`.
+**Link:** https://cvnnix.github.io/genai-one-shot-on-policy-distillation/
+(Hosted with GitHub Pages: Settings → Pages → Source: *Deploy from a branch*, Branch: `main`, Folder: `/ (root)`.)
+**Run locally:** open `index.html` in a browser (needs internet for Chart.js), or run `python -m http.server` in the repo folder and go to `http://localhost:8000`.
 
 **What it is.** A small simulation you can run in the browser. A teacher and a student are small next-token models over 24 tokens in 6 topics.
 A state is the last two tokens (576 states). The student is trained with OPD (reverse KL on the states it visits, 64 answers per step).
@@ -223,7 +223,7 @@ You can also change the learning rate, number of steps and random seed.
 
 This reproduces the paper's pattern on a small scale. For world seeds 1, 2, 3 and 7, six diverse prompts always land within 4 points of full data, and fixed answers (off-policy) always do worst. The gap between "1 prompt" and "6 prompts, 1 topic" changes with the seed, and for seed 2 they swap.
 **Limit:** the models are lookup tables, not transformers, so learning in one state does not spread to similar states.
-For the transformer version of the core step, see `code/opd_core.py`.
+For the transformer version of the core step, see `opd_core.py`.
 
 ---
 
@@ -268,16 +268,18 @@ You can check this yourself in the demo: compare "1 prompt" with "1 prompt, fixe
 ## Repository contents
 
 ```
-README.md                      this document
-PRESENTATION.md                15-minute script, slide by slide (both partners)
-code/opd_core.py               documented PyTorch implementation of the core OPD step and metrics
-code/make_figure.py            makes figures/coverage_vs_accuracy.png from the paper's numbers
-code/requirements.txt          Python packages
-docs/index.html, docs/sim.js   interactive demo (GitHub Pages)
-figures/coverage_vs_accuracy.png
+README.md                  this document
+PRESENTATION.md            15-minute script, slide by slide (both partners)
+opd_core.py                documented PyTorch implementation of the core OPD step and metrics
+make_figure.py             makes coverage_vs_accuracy.png from the paper's numbers
+requirements.txt           Python packages
+index.html, sim.js         interactive demo (GitHub Pages)
+coverage_vs_accuracy.png   results figure
 ```
 
-**Setup:** `pip install -r code/requirements.txt`, then `cd code && python opd_core.py`.
+**Setup:** `pip install -r requirements.txt`, then `python opd_core.py`.
+
+**Repository:** https://github.com/cvnnix/genai-one-shot-on-policy-distillation
 
 ## Who did what
 | Member | Parts |
