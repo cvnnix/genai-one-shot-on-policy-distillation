@@ -3,7 +3,7 @@
 A walkthrough of **"Rethinking On-Policy Distillation of Large Language Models II: One Training Example"**
 (Fu, He, Zuo, Huang et al., Tsinghua University and others, arXiv:2609.04172, September 2026).
 
-**Team:** Connie Kang and [Partner name]
+**Team:** Connie Kang and Steven (I-Min) Chen · DS 6340 Generative AI Models in Theory and Practice, Vanderbilt, Fall 2026
 **Video:** [link to recording]
 **Interactive demo:** https://cvnnix.github.io/genai-one-shot-on-policy-distillation/ (source: [`index.html`](index.html) and [`sim.js`](sim.js))
 
@@ -33,6 +33,8 @@ In OPD a small **student** model writes its own answers. A stronger **teacher** 
 | RL with verifiable rewards (RLVR) | Student | One score per answer (right or wrong) |
 | **OPD** | **Student** | **Every token**, from the teacher's next-token distribution |
 
+**Where OPD comes from: distillation.** Distillation trains a small student to copy a larger teacher. In the classic version (Hinton et al., 2015) the student learns the teacher's whole softmax distribution ("soft labels"), often softened with a **temperature**, so it also learns which wrong answers are *almost* right. Applied to LLMs, the usual recipe is **off-policy**: the teacher (or a human) writes the text and the student imitates it token by token, which is the same as SFT on teacher-written answers. The weakness is **exposure bias**: at test time the student writes its own text, and after one unusual token it is in a prefix it never trained on, so mistakes compound. On-policy distillation (Agarwal et al., 2024) fixes this by training on the **student's own rollouts**, so the teacher corrects the student exactly where the student actually goes.
+
 **The gap in earlier work.** Earlier OPD papers (Agarwal et al. 2024; Li et al. 2026; Fu et al. 2026) studied the *algorithm*:
 which loss to use, when it fails, how to fix it. None asked how much *training data* OPD needs.
 For RL, Wang et al. (2025) had already shown that **one training example** can keep improving a model for over 1,000 steps ("one-shot RLVR").
@@ -52,12 +54,25 @@ It also points to the training algorithm's speed, not the dataset, as what to im
 
 ## 2. How it works
 
-### 2.1 Link to the transformer
+### 2.1 Link to the transformer (and to DS 6340)
 
 The student and teacher are ordinary decoder-only transformers. With a causal mask, one forward pass gives the
 next-token distribution at **every prefix** of a sequence. OPD uses exactly this: for each prefix of the student's answer,
 it compares the student's next-token distribution with the teacher's. No extra model parts are needed. The only change is the
 **training signal**: instead of the next token of a fixed reference text (SFT), the target is the teacher's distribution, on text the student wrote.
+
+Every piece of OPD is something we built in class:
+
+| Course idea | Where it shows up in this paper |
+|---|---|
+| Unembedding `W_u` → logits → softmax | The teacher's target at each state is `softmax(h W_u)`: a full distribution over the vocabulary, not one "correct" token |
+| Causal mask, one forward pass | All states of a rollout are scored in **one** teacher forward pass, because position `i` only sees `y_<i` |
+| A state = the prefix the KV cache holds | `s_i = (x, y_<i)` is exactly the context a decoder attends over when it picks token `i` |
+| Autoregressive generation + temperature | The student samples its rollouts at T = 1.0; the paper also tries T = 0.6 and 0.2 and the one-shot gain survives (Fig. 6) |
+| Top-k + renormalize | Eq. 3 keeps the student's top-16 tokens and renormalizes them, the same operation as top-k sampling |
+| Hidden state / residual stream | The "teacher signature" used for state coverage is the teacher's final-layer hidden vector, the vector just before `W_u` |
+| Special tokens and chat templates | The content-free training input is literally `<\|User\|><think>`. Closing it at once (`<think></think>`) breaks training (Section 7.1) |
+| Training stages (pre-training → SFT → alignment) | OPD is **post-training**. Like SFT it gives a target at every token; like RL the student learns from its *own* samples (see 2.6) |
 
 ### 2.2 Key words
 
@@ -123,7 +138,24 @@ for t = 1 .. N:
     d_t ← mean |A_i|                                    # distance (Eq. 6), for monitoring
 ```
 
-### 2.6 Runnable code
+### 2.6 OPD is reinforcement learning with a per-token reward
+
+In class (Dec 7, model training) we mapped RLHF onto reinforcement learning: state, action, reward, policy. OPD fits the same table, which is why the paper calls it *dense KL-constrained RL* (Section 2.2):
+
+| RL concept | RLHF (class) | One-shot RLVR | **OPD** |
+|---|---|---|---|
+| State | Prompt + conversation | Prompt | **Prefix `s_i = (x, y_<i)`** |
+| Action | Whole response | Whole response | **Next token `y_i`** |
+| Reward | Reward-model score, once per response | 1 if the final answer is right, else 0 | **`log π_T(y_i\|s_i)` at every token** (minus the student's own log-prob, Eq. 2) |
+| Policy | The LLM's weights | The LLM's weights | The student's weights `θ` |
+| Ends when | Response is scored | Every rollout is right (no more variance) | Student matches the teacher |
+
+The loss in 2.5, `−stopgrad(A_i) · log π_θ(y_i|s_i)`, is a standard policy-gradient update with `A_i` as the advantage. Two consequences the paper relies on:
+
+- **The signal never "runs out" on a solved question.** RLVR's reward is the same for every rollout once the model always answers correctly, so its advantage is zero. OPD's per-token gap is still non-zero, which is why OPD's gain is more than twice RLVR's on the same query (Section 7.2).
+- **Why *reverse* KL, `KL(π_θ ‖ π_T)`?** It is measured on the student's own samples, so it only needs the teacher's probability of tokens the student actually wrote. It is also *mode-seeking*: the student is pushed to put its mass where the teacher is confident, instead of spreading over everything the teacher finds possible. The paper uses no extra KL-to-reference penalty (KL coefficient 0, Table 3).
+
+### 2.7 Runnable code
 
 [`opd_core.py`](opd_core.py) implements all of the above in PyTorch with a tiny transformer, so it runs on a laptop CPU:
 `sample_rollouts`, `opd_loss` (both Eq. 2 and Eq. 3), `distance`, `absorption_rate`, and `state_coverage`.
@@ -137,6 +169,8 @@ absorption rate, early: 0.036 per step, late: 0.010 per step
 
 The distance keeps falling, but each step closes less of it: the same slowdown the paper reports.
 
+*Note:* the teacher here is an untrained random `TinyGPT`, so this shows the **mechanics** of the loop, not a real capability gap. The coverage printout clusters the run's own early rollouts, not a separate full-data run, so it illustrates Eq. 5 rather than reproducing it.
+
 ---
 
 ## 3. Results
@@ -147,7 +181,7 @@ Evaluation uses MATH-500, AMC 2023 and AIME 2025 (math), LiveCodeBench v6 (code)
 
 | Finding | Evidence |
 |---|---|
-| 1 query recovers most of full-data OPD's gain | Math: 68.4 vs 72.1 at step 1000, **72% of the full-data gain**. Code / instruction following / tool use: 73% / 66% / 64% of the teacher–student gap |
+| 1 query recovers most of full-data OPD's gain | Math: 68.5 vs 69.8 at step 300 (**87%** of the full-data gain); 68.4 vs 72.1 at step 1000 (**72%**). Code / instruction following / tool use: 73% / 66% / 64% of the teacher–student gap |
 | Works across model families | Math average up 77.1→85.5 (Qwen), 28.2→40.2 (Llama), 70.8→82.4 (OLMo) |
 | Query difficulty does not matter | Easy, medium and a query the student **never** solves all give similar gains |
 | 1 query reaches most states | **71.5%** state coverage, 65.9% already by step 100 |
@@ -182,7 +216,9 @@ Evaluation uses MATH-500, AMC 2023 and AIME 2025 (math), LiveCodeBench v6 (code)
 5. **Saves data, not compute.** One-shot OPD still runs hundreds of steps with 64 rollouts each. The saving is in collecting and cleaning data.
 6. **Uncertainty is limited.** The coverage error bars come from resampling rollouts, not from retraining, and the paper does not report repeated training runs with different random seeds.
 7. **Why does learning slow down?** The paper shows the slowdown is not caused by the data and only rescales with the learning rate. It does not explain the cause.
-8. **"Full data" is not always full.** For instruction following, "full data" is a sampled subset of UltraData-SFT.
+8. **The one-shot share shrinks with longer training.** One query recovers 87% of full-data OPD's gain at step 300 but 72% at step 1000 (68.4 vs 72.1): full-data OPD keeps climbing while one-shot flattens. "One example is enough" is strongest for short runs; over long runs, the missing ~28% of states starts to matter.
+9. **OPD is capped by its teacher.** The student is trained to match `π_T`, so it cannot exceed the teacher on the visited states. RL does not have this ceiling (Section 7.2).
+10. **"Full data" is not always full.** For instruction following, "full data" is a sampled subset of UltraData-SFT.
 
 ### Where this is useful
 - **Low-data domains.** If you have a good teacher but few prompts (a niche field, a new language), a handful of diverse prompts may be enough.
@@ -221,6 +257,17 @@ You can also change the learning rate, number of steps and random seed.
 | All 36 prompts | 100% | 100% |
 | 1 prompt, off-policy | 41% | 10% |
 
+Other random worlds (same lr and steps), so you can see how much depends on the seed:
+
+| World seed | 1 prompt | 6 prompts, 1 topic | 6 prompts, 6 topics | 1 prompt, off-policy |
+|---|---|---|---|---|
+| 7 (default) | 61% | 80% | 99% | 41% |
+| 1 | 81% | 86% | 99% | 41% |
+| 2 | 93% | 91% | 97% | 76% |
+| 3 | 78% | 84% | 99% | 43% |
+
+**The robust result is the diverse-prompts row** (97–99% in every world). How much one prompt alone gets depends on the world (61–93%), just as the paper's one-shot share depends on the query and the training length.
+
 This reproduces the paper's pattern on a small scale. For world seeds 1, 2, 3 and 7, six diverse prompts always land within 4 points of full data, and fixed answers (off-policy) always do worst. The gap between "1 prompt" and "6 prompts, 1 topic" changes with the seed, and for seed 2 they swap.
 **Limit:** the models are lookup tables, not transformers, so learning in one state does not spread to similar states.
 For the transformer version of the core step, see `opd_core.py`.
@@ -237,7 +284,7 @@ For the transformer version of the core step, see `opd_core.py`.
 <details>
 <summary>Answer</summary>
 
-**It helps, but it stalls.** In the paper (Figure 10), the fixed-answer run improves for about 200 steps and then **stops**,
+**It depends on how many *distinct* answers you reuse, and it stalls either way.** With only 1 distinct fixed answer, it is clearly worse: 60.6% vs 66.9% for normal one-shot OPD (Figure 8). With all 64 distinct answers, it comes close (66.6%), but  in the paper (Figure 10) that fixed-answer run improves for about 200 steps and then **stops**,
 while normal one-shot OPD keeps improving. Its final score (66.6%, averaged over steps 300–500) is about where normal one-shot OPD already is at step 300 (66.9%).
 And fewer distinct fixed answers is clearly worse: reusing just 1 answer reaches only 60.6% (Figure 8).
 
@@ -258,9 +305,11 @@ You can check this yourself in the demo: compare "1 prompt" with "1 prompt, fixe
    Code: https://github.com/Thinking-Space/One-Shot-OPD
 2. **Agarwal, R., et al. (2024).** *On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes (GKD).* ICLR 2024. https://arxiv.org/abs/2306.13649
    *Why it helps:* this is the paper that set up OPD (student-written answers + teacher feedback). Read it to see where Eq. 1 comes from and why on-policy beats off-policy distillation.
-3. **Wang, Y., et al. (2025).** *Reinforcement Learning for Reasoning in Large Language Models with One Training Example.* NeurIPS 2025. https://arxiv.org/abs/2504.20571
+3. **Hinton, G., Vinyals, O., & Dean, J. (2015).** *Distilling the Knowledge in a Neural Network.* https://arxiv.org/abs/1503.02531
+   *Why it helps:* the original distillation paper. It explains why matching the teacher's full softmax distribution (with a temperature) teaches more than matching only the correct answer, which is the idea OPD's per-token target builds on.
+4. **Wang, Y., et al. (2025).** *Reinforcement Learning for Reasoning in Large Language Models with One Training Example.* NeurIPS 2025. https://arxiv.org/abs/2504.20571
    *Why it helps:* this is the one-shot RLVR result that inspired this paper. It is useful for comparing why one example works in RL (sparse reward) versus OPD (dense per-token feedback).
-4. **Li, Y., Zuo, Y., He, B., et al. (2026).** *Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe.* arXiv:2604.13016. https://arxiv.org/abs/2604.13016
+5. **Li, Y., Zuo, Y., He, B., et al. (2026).** *Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe.* arXiv:2604.13016. https://arxiv.org/abs/2604.13016
    *Why it helps:* part I of this series by the same group. It covers the algorithm side (when OPD works and fails) and defines the top-k overlap metric used here.
 
 ---
@@ -284,5 +333,5 @@ coverage_vs_accuracy.png   results figure
 ## Who did what
 | Member | Parts |
 |---|---|
-| Connie Kang | [fill in] |
-| [Partner name] | [fill in] |
+| Connie Kang | First full draft of the README and the 15-slide script; the interactive demo (`index.html`, `sim.js`); `opd_core.py`; `make_figure.py` and the results figure |
+| Steven (I-Min) Chen | Paper analysis and fact-check of every number against the PDF; course connections (2.1); OPD-as-RL mapping (2.6); distillation background; added critique points 8–9; demo seed check across worlds; revised audience-question answer |
