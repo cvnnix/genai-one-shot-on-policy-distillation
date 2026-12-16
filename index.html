@@ -91,6 +91,7 @@ section.wrap{padding-top:56px;padding-bottom:0}
   <a class="brand" href="#intro" data-tab="intro">One-shot OPD</a>
   <a href="#idea" data-tab="idea">Idea</a>
   <a href="#watch" data-tab="watch">Walkthrough</a>
+  <a href="#results" data-tab="results" class="hide-s">Results</a>
   <a href="#play" data-tab="play">Playground</a>
   <a href="#discuss" data-tab="discuss">Discuss</a>
   <a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation" class="hide-s">Repo</a>
@@ -279,6 +280,37 @@ td:first-child{font-family:var(--sans)}
       <button type="button" class="btn sm" id="fl-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       <div class="dots" id="fl-dots" aria-label="Scenes"></div>
     </div>
+  </div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res .tile{display:grid;gap:8px;align-content:start}
+.res .cv{position:relative;height:260px}
+.res .wide{grid-column:1/-1}
+.src{font:500 12px/18px var(--mono);color:var(--muted)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="results" class="wrap view" data-view="results">
+  <div class="sec-head">
+    <span class="kicker">// what the paper found</span>
+    <h2>The paper’s numbers, re-plotted.</h2>
+    <p class="lead">Math task, 1.5B student (R1-Distill). Every number below is from the paper; the charts are our re-drawing of them, not the authors’ figures.</p>
+  </div>
+  <div class="res">
+    <div class="tile"><span class="label">1 · One query, most of the gain</span><h3>Share of full-data OPD’s gain</h3>
+      <p class="small">One math query vs all ~17,000, at two points in training, plus 16 diverse queries with three teachers.</p>
+      <div class="cv"><canvas id="r1" aria-label="Bar chart: 1 query reaches 87% of the full-data gain at step 300 and 72% at step 1000; 16 diverse queries with multiple teachers reach 101%"></canvas></div>
+      <span class="src">Paper: 68.5 vs 69.8 (step 300), 68.4 vs 72.1 (step 1000), multi-teacher 101%.</span></div>
+    <div class="tile"><span class="label">2 · Fresh answers matter</span><h3>Accuracy when the answers are reused</h3>
+      <p class="small">One query. Normal OPD samples fresh answers each step; the ablation reuses a fixed set.</p>
+      <div class="cv"><canvas id="r3" aria-label="Dot chart: fixed answers with 1 distinct answer 60.6, with 64 distinct answers 66.6, fresh on-policy answers 66.9"></canvas></div>
+      <span class="src">Paper’s fixed-answer ablation. Fixed answers stop improving after ~200 steps.</span></div>
+    <div class="tile wide"><span class="label">3 · Variety, not count</span><h3>State coverage and accuracy as queries get more diverse</h3>
+      <p class="small">Left: share of the full-data run’s states reached. Right: validation accuracy (zoomed axis). Orange is the control: 16 queries from <b>one</b> topic.</p>
+      <div class="two"><div class="cv"><canvas id="r2" aria-label="Bar chart of state coverage: 1 query 71.5%, 4 queries 79.8%, 16 diverse 98.9%, full data 100%, 16 from one topic 76.8%"></canvas></div>
+      <div class="cv"><canvas id="r4" aria-label="Dot chart of accuracy: 1 query 66.9, 4 queries 69.9, 16 diverse 70.9, full data 70.8, 16 from one topic 69.9; student before training 59.1"></canvas></div></div>
+      <span class="src">Paper Figs. 7–8, step 300. Student before training: 59.1. Data: Fu, He, Zuo, Huang et al. (2026), arXiv:2609.04172.</span></div>
   </div>
 </section>
 
@@ -472,6 +504,35 @@ function makeChart(id, yTitle, log, yMax) {
 charts.gap = makeChart("c1", "Gap closed", false, 1);
 charts.cov = makeChart("c2", "Coverage", false, 1);
 charts.dist = makeChart("c3", "d_t / d_30", true);
+
+// ---------- paper results (re-plotted from the paper's reported numbers) ----------
+const rcharts = {};
+{
+  const tickC = css("--muted"), gridC = css("--line"), ink = css("--ink"), acc = css("--accent"), blue = css("--blue"), mute = css("--border-control");
+  const valueLabels = (fmt) => ({ id: "vl", afterDatasetsDraw(c) {
+    const ctx = c.ctx; ctx.save(); ctx.font = '500 13px "JetBrains Mono", monospace'; ctx.fillStyle = ink; ctx.textAlign = "center";
+    c.data.datasets.forEach((d, di) => { if (d.noLabel) return; c.getDatasetMeta(di).data.forEach((el, i) => { const v = d.data[i]; if (v == null) return;
+      const p = el.tooltipPosition(); ctx.fillText(fmt(v, d), p.x + (d.dx || 0), p.y - (d.type === "bar" || c.config.type === "bar" ? 8 : 14)); }); });
+    ctx.restore(); } });
+  const base = { animation: false, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: true } } };
+  const ax = (o) => Object.assign({ grid: { color: gridC }, ticks: { color: tickC } }, o);
+  rcharts.r1 = new Chart($("r1"), { type: "bar", plugins: [valueLabels((v) => v + "%")],
+    data: { labels: ["1 query · step 300", "1 query · step 1000", "16 diverse · 3 teachers"], datasets: [{ data: [87, 72, 101], backgroundColor: [acc, acc, blue], borderColor: ink, borderWidth: 2, borderRadius: 8, maxBarThickness: 64 }] },
+    options: Object.assign({}, base, { scales: { x: ax({ grid: { display: false } }), y: ax({ min: 0, max: 120, title: { display: true, text: "% of full-data gain", color: tickC } }) } }) });
+  rcharts.r3 = new Chart($("r3"), { type: "line", plugins: [valueLabels((v) => v.toFixed(1))],
+    data: { labels: ["Fixed: 1 answer", "Fixed: 64 answers", "Fresh (on-policy)"], datasets: [{ data: [60.6, 66.6, 66.9], showLine: false, pointRadius: 9, pointHoverRadius: 10, pointBackgroundColor: [mute, mute, acc], pointBorderColor: ink, pointBorderWidth: 2 }] },
+    options: Object.assign({}, base, { scales: { x: ax({ grid: { display: false }, offset: true }), y: ax({ min: 58, max: 70, title: { display: true, text: "accuracy % (zoomed axis)", color: tickC } }) } }) });
+  const L5 = [["1", "query"], ["4", "queries"], ["16", "diverse"], ["Full", "data"], ["16 from", "1 topic"]];
+  rcharts.r2 = new Chart($("r2"), { type: "bar", plugins: [valueLabels((v) => v + "%")],
+    data: { labels: L5, datasets: [{ data: [71.5, 79.8, 98.9, 100, 76.8], backgroundColor: [ink, ink, ink, ink, acc], borderColor: ink, borderWidth: 2, borderRadius: 8, maxBarThickness: 52 }] },
+    options: Object.assign({}, base, { scales: { x: ax({ grid: { display: false }, ticks: { color: tickC, autoSkip: false, maxRotation: 0, font: { size: 11 } } }), y: ax({ min: 0, max: 120, title: { display: true, text: "state coverage %", color: tickC } }) } }) });
+  const baseLine = { id: "bl", afterDatasetsDraw(c) { const y = c.scales.y.getPixelForValue(59.1), a = c.chartArea, ctx = c.ctx;
+    ctx.save(); ctx.strokeStyle = tickC; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(a.left, y); ctx.lineTo(a.right, y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = tickC; ctx.font = '12px "DM Sans", sans-serif'; ctx.textAlign = "left"; ctx.fillText("before training: 59.1", a.left + 6, y - 6); ctx.restore(); } };
+  rcharts.r4 = new Chart($("r4"), { type: "line", plugins: [valueLabels((v) => v.toFixed(1)), baseLine],
+    data: { labels: L5, datasets: [{ data: [66.9, 69.9, 70.9, 70.8, 69.9], showLine: false, pointRadius: 8, pointHoverRadius: 9, pointBackgroundColor: [blue, blue, blue, blue, acc], pointBorderColor: ink, pointBorderWidth: 2 }] },
+    options: Object.assign({}, base, { scales: { x: ax({ grid: { display: false }, offset: true, ticks: { color: tickC, autoSkip: false, maxRotation: 0, font: { size: 11 } } }), y: ax({ min: 56, max: 74, ticks: { color: tickC, stepSize: 2 }, title: { display: true, text: "accuracy % (zoomed)", color: tickC } }) } }) });
+}
 
 $("lr").oninput = (e) => $("lrv").textContent = e.target.value;
 $("steps").oninput = (e) => $("stv").textContent = e.target.value;
@@ -667,7 +728,7 @@ $("ansbtn").onclick = () => {
 }
 
 // tabs: one view at a time, chosen by the URL hash (so each tab has its own link)
-const TABS = [["intro", "Intro"], ["idea", "Idea"], ["watch", "Walkthrough"], ["play", "Playground"], ["discuss", "Discuss"]];
+const TABS = [["intro", "Intro"], ["idea", "Idea"], ["watch", "Walkthrough"], ["results", "Results"], ["play", "Playground"], ["discuss", "Discuss"]];
 const tabOf = { top: "intro", notice: "play", turn: "discuss", check: "discuss" };
 function route() {
   const h = location.hash.slice(1) || "intro";
@@ -680,6 +741,7 @@ function route() {
   target ? target.scrollIntoView() : window.scrollTo(0, 0);
   document.title = (i ? TABS[i][1] + " · " : "") + "One-Shot OPD";
   if (t === "play") Object.values(charts).forEach((c) => c.resize());
+  if (t === "results") Object.values(rcharts).forEach((c) => c.resize());
 }
 addEventListener("hashchange", route); route();
 document.addEventListener("keydown", (e) => {

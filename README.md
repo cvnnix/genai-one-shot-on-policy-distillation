@@ -45,18 +45,36 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 </td>
 <td width="33%" valign="top">
 
-**🕹️ Interactive demo**<br>
-[Open the simulator](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/)<br>
+**🕹️ Interactive site**<br>
+[Open the site](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/): walkthrough, results, playground<br>
 <sub>source: <a href="index.html"><code>index.html</code></a>, <a href="sim.js"><code>sim.js</code></a></sub>
 
 </td>
 <td width="33%" valign="top">
 
 **🧪 Runnable code**<br>
-[`opd_core.py`](opd_core.py): the OPD step in PyTorch<br>
+[`opd_core.py`](code/opd_core.py): the OPD step in PyTorch<br>
 <sub><code>pip install -r requirements.txt</code></sub>
 
 </td>
+</tr>
+</table>
+
+### 🖥️ Tour of the site
+
+<p align="center">
+  <a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#watch"><img src="assets/walkthrough.gif" width="88%" alt="Animated walkthrough of one OPD training step: one prompt, the student writes tokens under the causal mask, every prefix becomes a state, the teacher scores each token, and rollouts fill 71.5% of the state grid"></a>
+  <br><sub>The <b>Walkthrough</b> tab: one prompt, one training step, in five scenes.</sub>
+</p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#intro"><img src="assets/site-intro.png" alt="Intro tab: headline and the four key numbers"></a><br><b><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#intro">Intro</a></b> · the claim and the four key numbers</td>
+<td width="50%" valign="top"><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#results"><img src="assets/site-results.png" alt="Results tab: the paper's numbers re-plotted as bar and dot charts"></a><br><b><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#results">Results</a></b> · the paper’s numbers, re-plotted</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#play"><img src="assets/site-play.png" alt="Playground tab: guess, run the simulation, compare five training settings on three charts, and scrub through training steps"></a><br><b><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#play">Playground</a></b> · guess first, run it, scrub through training</td>
+<td width="50%" valign="top"><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#discuss"><img src="assets/site-quiz.png" alt="Discuss tab: five self-grading questions linking the paper to the course"></a><br><b><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#discuss">Discuss</a></b> · the audience question and a 5-question course quiz</td>
 </tr>
 </table>
 
@@ -213,7 +231,7 @@ The loss in 2.5, `−stopgrad(A_i) · log π_θ(y_i|s_i)`, is a standard **polic
 
 ### 2.7 Runnable code
 
-[`opd_core.py`](opd_core.py) implements all of the above in PyTorch with a tiny transformer, so it runs on a laptop CPU: `sample_rollouts`, `opd_loss` (both Eq. 2 and Eq. 3), `distance`, `absorption_rate`, and `state_coverage`. `main()` runs one-shot OPD on a single prompt. Sample output:
+[`opd_core.py`](code/opd_core.py) implements all of the above in PyTorch with a tiny transformer, so it runs on a laptop CPU: `sample_rollouts`, `opd_loss` (both Eq. 2 and Eq. 3), `distance`, `absorption_rate`, and `state_coverage`. `main()` runs one-shot OPD on a single prompt. Sample output:
 
 ```text
 step   0  distance 0.685
@@ -252,9 +270,9 @@ The distance keeps falling, but each step closes less of it: the same slowdown t
 | 📝 | Content-light prompts work | An empty prompt ending in `<think>` and off-topic WildChat prompts get close to real math queries |
 | 🥊 | OPD beats one-shot RLVR | Same query, 1000 steps: OPD’s validation gain is more than 2× RLVR’s |
 
-![Coverage vs accuracy as queries get more diverse, redrawn from the paper's Figures 7 and 8](coverage_vs_accuracy.png)
+![Coverage vs accuracy as queries get more diverse, redrawn from the paper's Figures 7 and 8](assets/coverage_vs_accuracy.png)
 
-<sub>Redrawn from the paper’s Figures 7–8 with <a href="make_figure.py"><code>make_figure.py</code></a>.</sub>
+<sub>Redrawn from the paper’s Figures 7–8 with <a href="code/make_figure.py"><code>make_figure.py</code></a>.</sub>
 
 ---
 
@@ -300,11 +318,24 @@ The distance keeps falling, but each step closes less of it: the same slowdown t
 
 </div>
 
-**What it is.** A small simulation you can run in the browser. A teacher and a student are small next-token models over 24 tokens in 6 topics. A state is the last two tokens (576 states). The student is trained with OPD (reverse KL on the states it visits, 64 answers per step). You choose the training prompts and watch three charts:
+**Six tabs, one per part of the talk.** Each tab has its own link, and `]` / `[` move to the next or previous tab.
+
+| Tab | What’s on it | Link |
+|---|---|---|
+| Intro | The claim and the four key numbers | [`#intro`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#intro) |
+| Idea | States, the three-step loop, SFT vs RLVR vs OPD | [`#idea`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#idea) |
+| Walkthrough | Five-scene animation of one training step | [`#watch`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#watch) |
+| Results | The paper’s numbers re-plotted (Figs. 7–8, fixed-answer ablation) | [`#results`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#results) |
+| Playground | The simulation below: guess, run, compare, scrub through steps | [`#play`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#play) |
+| Discuss | The audience question, then a 5-question course-link quiz | [`#discuss`](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/#discuss) |
+
+**What the playground is.** A small simulation you can run in the browser. A teacher and a student are small next-token models over 24 tokens in 6 topics. A state is the last two tokens (576 states). The student is trained with OPD (reverse KL on the states it visits, 64 answers per step). You choose the training prompts and watch three charts:
 
 1. **Gap closed on held-out prompts:** how close the student gets to the teacher
 2. **State coverage:** Eq. 5, measured against the full-data run
 3. **Distance left:** Eq. 6, divided by its step-30 value, on a log scale
+
+After a run, drag the **step scrubber** to see every setting at any training step; the table then compares each setting with the full-data run at that same step.
 
 **Settings to compare:** 1 prompt · 6 prompts from 1 topic · 6 prompts from 6 topics · all 36 prompts · 1 prompt with fixed answers (off-policy). You can also change the learning rate, number of steps and random seed.
 
@@ -331,7 +362,7 @@ The distance keeps falling, but each step closes less of it: the same slowdown t
 > **The robust result is the diverse-prompts column** (97–99% in every world). How much one prompt alone gets depends on the world (61–93%), just as the paper’s one-shot share depends on the query and the training length. Fixed answers (off-policy) always do worst.
 
 > [!CAUTION]
-> **Limit:** the demo’s models are lookup tables, not transformers, so learning in one state does not spread to similar states. For the transformer version of the core step, see [`opd_core.py`](opd_core.py).
+> **Limit:** the demo’s models are lookup tables, not transformers, so learning in one state does not spread to similar states. For the transformer version of the core step, see [`opd_core.py`](code/opd_core.py).
 
 <details>
 <summary><b>Run it locally or host it</b></summary>
@@ -382,15 +413,15 @@ You can check this in the demo: compare “1 prompt” with “1 prompt, fixed a
 ```text
 README.md                  this document (read top to bottom)
 PRESENTATION.md            15-minute script, slide by slide (both speakers)
-opd_core.py                documented PyTorch implementation of the core OPD step and metrics
-make_figure.py             makes coverage_vs_accuracy.png from the paper's numbers
+index.html, sim.js         the interactive site (GitHub Pages serves it from the repo root)
+code/
+  opd_core.py              documented PyTorch implementation of the core OPD step and metrics
+  make_figure.py           redraws the paper's Figs. 7-8 as assets/coverage_vs_accuracy.png
 requirements.txt           Python packages
-index.html, sim.js         interactive demo (GitHub Pages)
-coverage_vs_accuracy.png   results figure
-assets/                    banner and figures for this README (light and dark versions)
+assets/                    README banner and figures (light and dark), site screenshots, walkthrough GIF
 ```
 
-**Setup:** `pip install -r requirements.txt`, then `python opd_core.py`.
+**Setup:** `pip install -r requirements.txt`, then `python code/opd_core.py` (CPU, about a minute) or `python code/make_figure.py`.
 
 ## Team
 
