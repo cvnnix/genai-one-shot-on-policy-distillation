@@ -47,6 +47,7 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 
 **🕹️ Interactive site**<br>
 [Open the site](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/): walkthrough, results, playground<br>
+[Slide deck](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html) with built-in animations (press <kbd>N</kbd> for the script)<br>
 <sub>source: <a href="index.html"><code>index.html</code></a>, <a href="sim.js"><code>sim.js</code></a></sub>
 
 </td>
@@ -412,8 +413,9 @@ You can check this in the demo: compare “1 prompt” with “1 prompt, fixed a
 
 ```text
 README.md                  this document (read top to bottom)
-PRESENTATION.md            15-minute script, slide by slide (both speakers)
+PRESENTATION.md            15-minute script with ▶ click cues, 5 colour-coded recording chunks and a pronunciation guide
 index.html, sim.js         the interactive site (GitHub Pages serves it from the repo root)
+present.html               15-slide deck with built-in animations and a synced script window (press N)
 code/
   opd_core.py              documented PyTorch implementation of the core OPD step and metrics
   make_figure.py           redraws the paper's Figs. 7-8 as assets/coverage_vs_accuracy.png
