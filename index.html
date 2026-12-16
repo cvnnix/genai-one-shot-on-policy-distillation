@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Shot OPD Playground</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root { --text:#191919; --muted:#666; --line:#e3e3e3; --bg:#fff;
+          --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#6a4ce2; }
+  body { font-family: system-ui, sans-serif; color: var(--text); background: var(--bg);
+         max-width: 1100px; margin: 0 auto; padding: 20px; line-height: 1.45; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .muted { color: var(--muted); }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+  .controls label { display: block; font-size: .9rem; }
+  button { font-size: 1rem; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--s1); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .chart { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .chart h3 { margin: 0 0 4px; font-size: 1rem; }
+  .chart p { margin: 0 0 6px; font-size: .85rem; color: var(--muted); }
+  table { border-collapse: collapse; font-size: .9rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  details { margin: 6px 0; }
+  .cv { position: relative; height: 320px; }
+</style>
+</head>
+<body>
+<h1>One-Shot OPD Playground</h1>
+<div class="muted">A small simulation of the idea in <em>Rethinking On-Policy Distillation of LLMs II: One Training Example</em> (Fu, He, Zuo et al., 2026).</div>
+
+<div class="box">
+  <b>What this is.</b> A small "teacher" model and a "student" model each predict the next token
+  (24 tokens, 6 topics). A <b>state</b> is what the model sees before writing a token: here, the last two tokens (576 possible states).
+  Training uses on-policy distillation: the student writes 64 answers per step, and on every token it is pushed toward the teacher's
+  next-token distribution (reverse KL, the paper's Eq. 1). Both models tend to stay in the topic they start in, so a prompt mainly leads to states from its own topic.
+  <br><br>
+  <b>Try it.</b> Pick which training settings to compare and press <b>Run</b> (takes a few seconds).
+  <ol>
+    <li><b>Before you run:</b> guess how much of the full-data gain 1 prompt gets. 10%? 50%? 90%?</li>
+    <li>Compare <b>6 prompts from 1 topic</b> with <b>6 prompts from 6 topics</b>. Same count, different variety. Which matches full data?</li>
+    <li>Look at the distance chart. Does training on more prompts make the student learn faster?</li>
+    <li>Change the <b>learning rate</b> or the <b>world seed</b> and run again. Does the order of the lines stay the same?</li>
+  </ol>
+</div>
+
+<div class="box controls">
+  <div>
+    <b>Training settings</b>
+    <label><input type="checkbox" class="cfg" value="0" checked> 1 prompt</label>
+    <label><input type="checkbox" class="cfg" value="1" checked> 6 prompts, 1 topic</label>
+    <label><input type="checkbox" class="cfg" value="2" checked> 6 prompts, 6 topics</label>
+    <label><input type="checkbox" class="cfg" value="3" checked> All 36 prompts (full data)</label>
+    <label><input type="checkbox" class="cfg" value="4" checked> 1 prompt, fixed answers (off-policy)</label>
+  </div>
+  <div>
+    <label>Learning rate: <b id="lrv">40</b><br><input id="lr" type="range" min="10" max="80" step="10" value="40"></label>
+    <label>Steps: <b id="stv">300</b><br><input id="steps" type="range" min="100" max="500" step="100" value="300"></label>
+    <label>World seed<br><input id="seed" type="number" value="7" min="1" max="999" style="width:70px"></label>
+  </div>
+  <div><button id="run">Run</button> <span id="status" class="muted"></span></div>
+</div>
+
+<div class="grid">
+  <div class="chart"><h3>Gap closed on test prompts</h3><p>How much of the starting teacher–student gap is closed on 12 held-out prompts (1.0 = student matches teacher).</p><div class="cv"><canvas id="c1"></canvas></div></div>
+  <div class="chart"><h3>State coverage</h3><p>Share of the states that full-data training visits, reached so far by this setting (paper's Eq. 5).</p><div class="cv"><canvas id="c2"></canvas></div></div>
+  <div class="chart"><h3>Distance left (log scale)</h3><p>Average per-token |log teacher − log student| on visited tokens (paper's Eq. 6), smoothed over 50 steps and divided by its value at step 30.</p><div class="cv"><canvas id="c3"></canvas></div></div>
+</div>
+
+<div class="box">
+  <b>Results at the last step</b>
+  <table id="tbl"><thead><tr><th>Setting</th><th>Gap closed</th><th>% of full-data gain</th><th>State coverage</th><th>Distance left</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="box">
+  <b>What you should see (default settings)</b>
+  <details><summary>Show answer</summary>
+  <ul>
+    <li><b>1 prompt</b> gets about 60% of the full-data gain and reaches about 70% of the states. The paper reports 71.5% coverage and 72% of the gain.</li>
+    <li><b>6 prompts from 6 topics</b> matches full data, but <b>6 prompts from 1 topic</b> does not. Variety matters, not count. This matches the paper's 16-shot result and its Appendix B.2 control.</li>
+    <li><b>Fixed answers (off-policy)</b> are worse than fresh answers. Coverage stops growing because the states never change.</li>
+    <li>In the <b>distance</b> chart, every line goes down and bends flatter, and all end at about the same level (about a quarter of the step-30 value). More prompts do not make the student learn faster. The paper calls this "algorithm-starved". The 1-prompt line has a bump: it keeps finding new topics, and those new states start far from the teacher.</li>
+  </ul>
+  <b>Limits of this toy:</b> the "models" are lookup tables, not transformers, so a state learned in one place does not help nearby states. In a real LLM, learning spreads across similar states, which is one reason the paper's 1-prompt result is even stronger.
+  </details>
+</div>
+
+<script src="sim.js"></script>
+<script>
+const SETTINGS = [
+  { name: "1 prompt", prompts: "1", off: false, color: "--s1" },
+  { name: "6 prompts, 1 topic", prompts: "6-same", off: false, color: "--s2" },
+  { name: "6 prompts, 6 topics", prompts: "6-diverse", off: false, color: "--s3" },
+  { name: "All 36 prompts", prompts: "all", off: false, color: "--s4" },
+  { name: "1 prompt, off-policy", prompts: "1", off: true, color: "--s5" },
+];
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const charts = {};
+function makeChart(id, yTitle, log, yMax) {
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: { labels: [], datasets: [] },
+    options: {
+      animation: false, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      elements: { point: { radius: 0, hitRadius: 8 }, line: { borderWidth: 2 } },
+      plugins: { legend: { position: "bottom", labels: { boxWidth: 14 } },
+        tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.y.toFixed(3)}` } } },
+      scales: { x: { title: { display: true, text: "Training step" }, grid: { color: "#f0f0f0" } },
+        y: { type: log ? "logarithmic" : "linear", min: log ? undefined : 0, max: yMax,
+             title: { display: true, text: yTitle }, grid: { color: "#f0f0f0" } } }
+    }
+  });
+}
+charts.gap = makeChart("c1", "Gap closed", false, 1);
+charts.cov = makeChart("c2", "Coverage", false, 1);
+charts.dist = makeChart("c3", "Distance left (d_t / d_30)", true);
+
+document.getElementById("lr").oninput = (e) => document.getElementById("lrv").textContent = e.target.value;
+document.getElementById("steps").oninput = (e) => document.getElementById("stv").textContent = e.target.value;
+
+const tick = () => new Promise((r) => setTimeout(r, 20));
+document.getElementById("run").onclick = async () => {
+  const btn = document.getElementById("run"), status = document.getElementById("status");
+  btn.disabled = true;
+  const lr = +document.getElementById("lr").value, steps = +document.getElementById("steps").value;
+  const seed = +document.getElementById("seed").value || 7;
+  const chosen = [...document.querySelectorAll(".cfg:checked")].map((c) => SETTINGS[+c.value]);
+  const world = makeWorld(seed, 5);
+  status.textContent = "Running full-data reference…"; await tick();
+  const full = runOPD(world, { prompts: "all", steps, lr }); // reference for coverage and "% of full-data gain"
+  const ref = full.seen;
+  const fullGain = full.gapClosed[full.gapClosed.length - 1];
+  const results = [];
+  for (const s of chosen) {
+    status.textContent = `Running: ${s.name}…`; await tick();
+    results.push({ s, r: runOPD(world, { prompts: s.prompts, offPolicy: s.off, steps, lr, refStates: ref }) });
+  }
+  const labels = results.length ? results[0].r.step : [];
+  for (const c of Object.values(charts)) { c.data.labels = labels; c.data.datasets = []; }
+  const body = document.querySelector("#tbl tbody"); body.innerHTML = "";
+  for (const { s, r } of results) {
+    const col = css(s.color), dash = s.off ? [6, 4] : [];
+    const i30 = r.step.indexOf(30);
+    // smooth the noisy per-batch distance over +-2 eval points (50 steps)
+    const sm = r.distance.map((_, k) => { const w = r.distance.slice(Math.max(0, k - 2), k + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
+    const left = sm.map((d) => d / sm[i30]);
+    const ds = (data) => ({ label: s.name, data, borderColor: col, backgroundColor: col, borderDash: dash });
+    charts.gap.data.datasets.push(ds(r.gapClosed));
+    charts.cov.data.datasets.push(ds(r.coverage));
+    charts.dist.data.datasets.push(ds(left.map((v, k) => (r.step[k] < 30 ? null : v))));
+    const last = r.step.length - 1;
+    body.insertAdjacentHTML("beforeend", `<tr><td>${s.name}</td><td>${r.gapClosed[last].toFixed(2)}</td>
+      <td>${Math.round(100 * r.gapClosed[last] / fullGain)}%</td><td>${Math.round(100 * r.coverage[last])}%</td><td>${left[last].toFixed(2)}</td></tr>`);
+  }
+  for (const c of Object.values(charts)) c.update();
+  status.textContent = "Done."; btn.disabled = false;
+};
+document.getElementById("run").click();
+</script>
+</body>
+</html>
