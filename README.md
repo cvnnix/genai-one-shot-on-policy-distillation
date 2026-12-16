@@ -9,8 +9,8 @@
 
 [![Paper](https://img.shields.io/badge/arXiv-2609.04172-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.04172)
 [![Authors' code](https://img.shields.io/badge/code-Thinking--Space%2FOne--Shot--OPD-24292f?style=flat-square&logo=github)](https://github.com/Thinking-Space/One-Shot-OPD)
-[![Live demo](https://img.shields.io/badge/demo-try%20it%20in%20your%20browser-0f766e?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/)
-[![Course](https://img.shields.io/badge/Vanderbilt-DS%206340%20Gen%20AI-c2410c?style=flat-square)](#team)
+[![Live demo](https://img.shields.io/badge/demo-try%20it%20in%20your%20browser-2f5bff?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/)
+[![Course](https://img.shields.io/badge/Vanderbilt-DS%206340%20Gen%20AI-c9370d?style=flat-square)](#team)
 
 **[Problem](#1-problem-and-contribution)** ·
 **[How it works](#2-how-it-works)** ·
