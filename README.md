@@ -10,6 +10,7 @@
 [![Paper](https://img.shields.io/badge/arXiv-2609.04172-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.04172)
 [![Authors' code](https://img.shields.io/badge/code-Thinking--Space%2FOne--Shot--OPD-24292f?style=flat-square&logo=github)](https://github.com/Thinking-Space/One-Shot-OPD)
 [![Live demo](https://img.shields.io/badge/demo-try%20it%20in%20your%20browser-2f5bff?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/)
+[![Video](https://img.shields.io/badge/video-watch%20the%20talk-ff0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/o7Y2F0s0xmc)
 [![Slides](https://img.shields.io/badge/slides-present%20the%20talk-ff4f1f?style=flat-square)](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html)
 [![Course](https://img.shields.io/badge/Vanderbilt-DS%206340%20Gen%20AI-c9370d?style=flat-square)](#team)
 
@@ -41,7 +42,7 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 <td width="33%" valign="top">
 
 **🎬 Video**<br>
-[link to recording]
+[Watch the presentation](https://youtu.be/o7Y2F0s0xmc) (11:11)
 
 </td>
 <td width="33%" valign="top">
@@ -82,6 +83,8 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 3. The other presenter opens the [script window](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html?notes) on their own laptop to read along, and presses <kbd>→</kbd> when the shared slides move.
 4. Record one chunk at a time (🟦 slides 1–3 · 🟩 4–6 · 🟪 7–9 · 🟨 10–12 · 🟥 13–15): **Record**, wait 2 seconds, read, press <kbd>→</kbd> at each orange cue, wait 2 seconds, **Stop**. If someone stumbles, press <kbd>←</kbd> back to the start of that chunk and redo only that chunk.
 5. Put the five clips in order in iMovie, trim the silent starts and ends, check the total is under 15:00, and put the video link in the 🎬 Video box above.
+
+**The final recording:** [youtu.be/o7Y2F0s0xmc](https://youtu.be/o7Y2F0s0xmc)
 
 ### 🖥️ Tour of the site
 
