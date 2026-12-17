@@ -1,6 +1,6 @@
 # One-shot OPD presentation script
 
-The talk runs 15:00 over 15 slides, about 7½ minutes each for Connie and Steven. Say it in your own words at an easy pace. **Bold “▶ press →” cues mark where to press the right-arrow key; don’t read them out.** Words in *(italics in brackets)* after a term show how to say it.
+The talk runs 15:00 over 15 slides, about 7½ minutes each for Connie and Steven. Say it in your own words at an easy pace. **Bold “▶ press →” cues mark where to press the right-arrow key; don’t read them out.** Words in *(italics in brackets)* after a term explain an abbreviation or a name.
 
 > [!TIP]
 > **Everything you need is in the slide deck:** https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html
@@ -63,7 +63,7 @@ Hi everyone, I’m Connie, and this is Steven. Today we’re presenting a paper 
 > [!NOTE]
 > 🟦 **Chunk 1** · deck slide 2 · 3 × ▶ press →
 
-To see why that matters, let’s look at how models are trained after pretraining. There are three main options. **▶ press → (SFT card)** With supervised fine-tuning, the model copies text written by a teacher or a person. It gets feedback on every token, but on text it would never write itself. **▶ press → (RL card)** With reinforcement learning, the model writes its own answers, but it only hears “right” or “wrong,” once per answer. **▶ press → (OPD card)** On-policy distillation, or OPD *(O-P-D)*, takes the best of both. The student writes its own answer, and a stronger teacher model scores every token. That’s why OPD is now part of how models like Qwen3 *(Kwen three)* and DeepSeek-V4 are trained. **▶ press → (next slide)**
+To see why that matters, let’s look at how models are trained after pretraining. There are three main options. **▶ press → (SFT card)** With supervised fine-tuning, the model copies text written by a teacher or a person. It gets feedback on every token, but on text it would never write itself. **▶ press → (RL card)** With reinforcement learning, the model writes its own answers, but it only hears “right” or “wrong,” once per answer. **▶ press → (OPD card)** On-policy distillation, or OPD, takes the best of both. The student writes its own answer, and a stronger teacher model scores every token. That’s why OPD is now part of how models like Qwen3 *(Alibaba’s model)* and DeepSeek-V4 are trained. **▶ press → (next slide)**
 
 ### Slide 3 · The question: how much data does OPD need? · Connie · 2:00–3:00
 
@@ -97,7 +97,7 @@ Here’s one round of training. We start with our single question. **▶ press �
 > [!TIP]
 > 🟩 **Chunk 2** · deck slide 6 · 3 × ▶ press →
 
-Here are the equations behind that loop. **▶ press → (Eq. 1)** Equation 1 is the goal: make the student match the teacher, measured on the states the student actually visits. That’s a reverse KL *(K-L)* divergence. **▶ press → (Eq. 2 + bars)** In practice they use Equation 2. For each token the student wrote, take the teacher’s log-probability minus the student’s. If the teacher liked that token more, the number is positive and the student moves toward it. So the signal is dense, because every token gets one, and it doesn’t care whether the final answer was right. **▶ press → (Eq. 3)** Equation 3 is a less noisy version using the student’s top 16 tokens, the same top-k idea as top-k sampling from our lecture. Connie, want to show how you’d code it? **▶ press → (next slide)**
+Here are the equations behind that loop. **▶ press → (Eq. 1)** Equation 1 is the goal: make the student match the teacher, measured on the states the student actually visits. That’s a reverse KL divergence. **▶ press → (Eq. 2 + bars)** In practice they use Equation 2. For each token the student wrote, take the teacher’s log-probability minus the student’s. If the teacher liked that token more, the number is positive and the student moves toward it. So the signal is dense, because every token gets one, and it doesn’t care whether the final answer was right. **▶ press → (Eq. 3)** Equation 3 is a less noisy version using the student’s top 16 tokens, the same top-k idea as top-k sampling from our lecture. Connie, want to show how you’d code it? **▶ press → (next slide)**
 
 > [!TIP]
 > ⏹️ **Stop recording Chunk 2**
@@ -108,7 +108,7 @@ Here are the equations behind that loop. **▶ press → (Eq. 1)** Equation 1 is
 > ⏺️ **Start recording Chunk 3**  
 > 🟪 **Chunk 3** · deck slide 7 · 3 × ▶ press →
 
-Sure. This pseudocode is all you need. **▶ press → (sample lines)** Each step, the student writes 64 answers, and for every token we compute A from Equation 2. **▶ press → (loss lines)** The loss is minus A times the student’s log-probability, with A held constant. If that looks familiar, it’s a policy-gradient update, like in reinforcement learning, except the teacher gives a reward on every token instead of once at the end. In Dr. Bell’s RLHF *(R-L-H-F)* table, the state is the prefix, the action is the next token, the policy is the student, and the reward is the teacher’s log-probability. **▶ press → (distance line)** We also track the distance, the average size of A, to see how close the two models are. Our repo has a working version that runs on a laptop. **▶ press → (next slide)**
+Sure. This pseudocode is all you need. **▶ press → (sample lines)** Each step, the student writes 64 answers, and for every token we compute A from Equation 2. **▶ press → (loss lines)** The loss is minus A times the student’s log-probability, with A held constant. If that looks familiar, it’s a policy-gradient update, like in reinforcement learning, except the teacher gives a reward on every token instead of once at the end. In Dr. Bell’s RLHF *(reinforcement learning from human feedback)* table, the state is the prefix, the action is the next token, the policy is the student, and the reward is the teacher’s log-probability. **▶ press → (distance line)** We also track the distance, the average size of A, to see how close the two models are. Our repo has a working version that runs on a laptop. **▶ press → (next slide)**
 
 ## 3. Results
 
@@ -117,7 +117,7 @@ Sure. This pseudocode is all you need. **▶ press → (sample lines)** Each ste
 > [!IMPORTANT]
 > 🟪 **Chunk 3** · deck slide 8 · 4 × ▶ press →
 
-So, does it work? Pretty convincingly. **▶ press → (bars grow)** In math, one question gets 72 percent of the full-data gain after a thousand steps. **▶ press → (other tasks)** In coding, instruction following and tool use, it closes about two-thirds to three-quarters of the gap to the teacher. It works for Qwen, Llama and OLMo *(OL-mo)* models. **▶ press → (difficulty)** And here’s the part I found most interesting: the question’s difficulty doesn’t matter. Even a question the student never gets right works, because the feedback is about each token, not the final answer. **▶ press → (surprises)** Two more surprises: an empty prompt or random chat messages work almost as well, and OPD improves more than twice as much as reinforcement learning on the same question. **▶ press → (next slide)**
+So, does it work? Pretty convincingly. **▶ press → (bars grow)** In math, one question gets 72 percent of the full-data gain after a thousand steps. **▶ press → (other tasks)** In coding, instruction following and tool use, it closes about two-thirds to three-quarters of the gap to the teacher. It works for Qwen, Llama and OLMo *(Open Language Model, from AI2)* models. **▶ press → (difficulty)** And here’s the part I found most interesting: the question’s difficulty doesn’t matter. Even a question the student never gets right works, because the feedback is about each token, not the final answer. **▶ press → (surprises)** Two more surprises: an empty prompt or random chat messages work almost as well, and OPD improves more than twice as much as reinforcement learning on the same question. **▶ press → (next slide)**
 
 ### Slide 9 · Variety of states matters · Connie · 7:45–8:45
 
@@ -185,16 +185,15 @@ Here’s the answer. Reusing answers helps at first, but it improves for about 2
 > [!CAUTION]
 > ⏹️ **Stop recording Chunk 5**
 
-## How to say the terms
+## Abbreviations
 
-| Written | Say | Meaning |
-| --- | --- | --- |
-| OPD | O-P-D | on-policy distillation |
-| RLHF | R-L-H-F | reinforcement learning from human feedback |
-| SFT | S-F-T | supervised fine-tuning |
-| KL | K-L | Kullback–Leibler divergence |
-| KV cache | K-V cache | key-value cache |
-| logits | LOH-jits | raw scores before softmax |
-| Qwen | Kwen | model family |
-| OLMo | OL-mo | model family |
-| W_u (if it comes up) | W sub u | the unembedding (output) matrix |
+| Written | Means |
+| --- | --- |
+| OPD | on-policy distillation |
+| RL / RLHF | reinforcement learning / reinforcement learning from human feedback |
+| RLVR | reinforcement learning with verifiable rewards |
+| SFT | supervised fine-tuning |
+| KL | Kullback–Leibler divergence |
+| KV cache | key-value cache |
+| Qwen · Llama · OLMo | model families from Alibaba, Meta and AI2 (OLMo = Open Language Model) |
+| W_u (if it comes up) | the unembedding (output) matrix; say “W sub u” |
