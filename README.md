@@ -49,7 +49,7 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 
 **🕹️ Interactive site**<br>
 [Open the site](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/): walkthrough, results, playground<br>
-[Slide deck](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html) with built-in animations (press <kbd>N</kbd> for the script)<br>
+[Slide deck](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html) with built-in animations and a live playground slide<br>
 <sub>source: <a href="index.html"><code>index.html</code></a>, <a href="sim.js"><code>sim.js</code></a></sub>
 
 </td>
@@ -63,28 +63,14 @@ A walkthrough of **“Rethinking On-Policy Distillation of Large Language Models
 </tr>
 </table>
 
-### 🎬 Recording kit
+### 🎞️ Slides and video
 
-> [!TIP]
-> **Open these two links on the presenting laptop, then share only the slides window on Zoom.**
->
-> | | Link | What it is |
-> |---|---|---|
-> | 1 | **[▶ Open the slides](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html)** | The 15-slide deck with every animation and the playground run built in. Press <kbd>F</kbd> for full screen. |
-> | 2 | **[📜 Open the script window](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html?notes)** | Your lines in large text, the next <kbd>→</kbd> highlighted in orange, how to say each term, and a timer. Keep it on your own screen. |
-> | 3 | [📄 Script as a document](PRESENTATION.md) | The same script with the five colour-coded recording chunks and a pronunciation guide. |
->
-> **Keys:** <kbd>→</kbd> or space = next · <kbd>←</kbd> = back · <kbd>N</kbd> = open the script window from the slides · <kbd>F</kbd> = full screen. When both windows are open in the same browser, pressing <kbd>→</kbd> in either one moves both.
+| | Link | What it is |
+|---|---|---|
+| ▶ | **[Open the slides](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html)** | The 15-slide deck we presented, with every animation built in. Slide 11 runs the playground live: pick a guess, change the seed, press Run. |
+| 🎬 | **[Watch the recording](https://youtu.be/o7Y2F0s0xmc)** | The 11-minute presentation, both presenters. |
 
-**How to record**
-
-1. Open the slides, press <kbd>N</kbd>, and drag the script window to your second screen or to the side.
-2. In Zoom, turn both cameras on and share **only the slides window**. Press <kbd>F</kbd> on it.
-3. The other presenter opens the [script window](https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html?notes) on their own laptop to read along, and presses <kbd>→</kbd> when the shared slides move.
-4. Record one chunk at a time (🟦 slides 1–3 · 🟩 4–6 · 🟪 7–9 · 🟨 10–12 · 🟥 13–15): **Record**, wait 2 seconds, read, press <kbd>→</kbd> at each orange cue, wait 2 seconds, **Stop**. If someone stumbles, press <kbd>←</kbd> back to the start of that chunk and redo only that chunk.
-5. Put the five clips in order in iMovie, trim the silent starts and ends, check the total is under 15:00, and put the video link in the 🎬 Video box above.
-
-**The final recording:** [youtu.be/o7Y2F0s0xmc](https://youtu.be/o7Y2F0s0xmc)
+**Keys:** <kbd>→</kbd>, space or a tap on the right side = next · <kbd>←</kbd> or a tap on the left side = back · <kbd>F</kbd> = full screen. On a phone, turn it sideways.
 
 ### 🖥️ Tour of the site
 
@@ -438,9 +424,8 @@ You can check this in the demo: compare “1 prompt” with “1 prompt, fixed a
 
 ```text
 README.md                  this document (read top to bottom)
-PRESENTATION.md            15-minute script with ▶ click cues, 5 colour-coded recording chunks and a pronunciation guide
 index.html, sim.js         the interactive site (GitHub Pages serves it from the repo root)
-present.html               15-slide deck with built-in animations and a synced script window (press N)
+present.html               the 15-slide deck we presented, with built-in animations and a live playground slide
 slides.pdf                 earlier static draft of the slides (present from present.html instead)
 code/
   opd_core.py              documented PyTorch implementation of the core OPD step and metrics
